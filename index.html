@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="An offline simulator for a trade job, from a customer enquiry to a paid invoice. Explore two sample workflows using fictional data.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src data:; base-uri 'none'; form-action 'none'">
+  <title>Trade OS Demo · Job simulator</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="journey.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header>
+    <div class="wrap brand">
+      <b><svg aria-hidden="true" width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M2 12 13 3l11 9M6 10v12h14V10M10 22v-8h6v8"/></svg>Trade OS <span>Demo</span></b>
+      <span class="offline">Offline simulator</span>
+    </div>
+  </header>
+  <main class="wrap">
+    <h1>Loft conversion</h1>
+    <p class="sub">Follow a fictional job from first enquiry to final payment. All messages and payments are simulated.</p>
+    <section aria-label="Playback controls" class="controls">
+      <div role="group" aria-label="Enquiry source" class="source">
+        <button data-source="phone" aria-pressed="true">Phone call</button>
+        <button data-source="form" aria-pressed="false">Web form</button>
+      </div>
+      <div class="transport">
+        <button id="run" class="primary">Play demo</button>
+        <button id="next">Next step</button>
+        <button id="reset">Reset</button>
+      </div>
+      <label>Speed <select id="speed"><option value="4000">0.5×</option><option value="2000" selected>1×</option><option value="1000">2×</option></select></label>
+    </section>
+    <section class="tracker" aria-label="Job stages">
+      <div class="heading">
+        <h2 id="status" aria-live="polite" aria-atomic="true">Enquiry</h2>
+        <span id="count"></span>
+      </div>
+      <div id="pipeline"></div>
+    </section>
+    <div class="split">
+      <section class="panel">
+        <div class="heading"><h2>Customer conversation</h2><span id="channel"></span></div>
+        <div id="chat" tabindex="0" role="region" aria-label="Sample messages"></div>
+      </section>
+      <section class="panel events">
+        <div class="heading"><h2>Job activity</h2><span id="state">Ready</span></div>
+        <ol id="log" tabindex="0" aria-label="Simulated events"></ol>
+      </section>
+    </div>
+    <details>
+      <summary>How does the quote work?</summary>
+      <p>The sample prices use whole pence. The simulator adds the line items, applies the example VAT rate and rounds the deposit to the nearest penny. The balance is the total less the deposit.</p>
+      <div id="breakdown"></div>
+    </details>
+  </main>
+  <footer class="wrap">Trade OS Demo · FK Growth Ltd</footer>
+</body>
+</html>

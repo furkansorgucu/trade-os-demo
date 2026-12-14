@@ -1,0 +1,108 @@
+:root {
+  color-scheme: light;
+  font: 16px/1.5 system-ui, -apple-system, sans-serif;
+  color: #172e3c;
+  background: #f3f7f8;
+  --edge: #d3e0e5;
+  --muted: #526b79;
+  --accent: #046782;
+  --ink: #102938;
+}
+* { box-sizing: border-box }
+body, h1, h2, p, ol { margin: 0 }
+.wrap { width: min(1080px, 92%); margin: 0 auto }
+header { background: var(--ink); color: white }
+.brand, .brand b, .heading, .controls, .source, .transport, label {
+  display: flex; align-items: center; gap: 10px;
+}
+.brand, .heading { justify-content: space-between }
+.brand { min-height: 66px; font-size: 1.18rem; letter-spacing: -.03em }
+.brand svg, .brand b span { color: #6de1f5 }
+.offline { font-size: .84rem; letter-spacing: 0; color: #cae3ec }
+.offline::before { content: ''; display: inline-block; width: 7px; height: 7px; background: #76dbba; border-radius: 50%; margin-right: 8px }
+h1 { margin: 30px 0 5px; font-size: clamp(2rem, 4vw, 2.6rem); line-height: 1.15; letter-spacing: -.045em }
+.sub, label, footer, details p { color: var(--muted) }
+.controls { margin: 24px 0; gap: 16px; flex-wrap: wrap }
+button, select { font: inherit; font-size: .9rem; font-weight: 600; color: inherit; border: 1px solid var(--edge); background: #fff; padding: 10px 16px; border-radius: 8px; cursor: pointer }
+button:disabled { opacity: .5; cursor: default }
+button:enabled:hover, select:hover { border-color: var(--accent); background: #e2f3f7 }
+:focus-visible { outline: 3px solid #da7d1f; outline-offset: 2px }
+.source { padding: 4px; border-radius: 10px; background: #dfe9ec; gap: 3px }
+.source button { background: transparent; border-color: transparent; padding: 7px 16px; color: var(--muted) }
+.source [aria-pressed="true"] { background: #fff; box-shadow: 0 1px 4px #18334722; color: var(--ink) }
+.primary { min-width: 114px; background: var(--accent); color: white; border-color: var(--accent) }
+.primary:enabled:hover { background: #054d61 }
+label { margin-left: auto; font-size: .9rem }
+select { padding: 9px 12px }
+.tracker, .panel, details { background: #fff; border: 1px solid var(--edge); border-radius: 14px; overflow: hidden }
+.heading { padding: 16px 20px; border-bottom: 1px solid var(--edge) }
+h2 { font-size: 1.03rem; letter-spacing: -.02em }
+.heading span { font-size: .82rem; color: var(--muted); font-variant-numeric: tabular-nums }
+.tracker .heading { padding-bottom: 0; border: 0 }
+#pipeline { display: flex; gap: 6px; padding: 2px 20px 10px }
+#pipeline button { flex: 1; padding: 0; height: 34px; border: 0; background: transparent }
+#pipeline button::after { content: ''; display: block; height: 7px; border-radius: 3px; background: #e0e9ed }
+#pipeline .passed::after { background: #79c8d9 }
+#pipeline button[aria-current=step]::after, #pipeline button:hover::after { background: var(--accent) }
+.split { display: grid; grid-template-columns: 1.2fr 1fr; gap: 18px; margin: 18px 0 }
+.panel { min-width: 0 }
+#chat, #log { height: 350px; padding: 20px; overflow-y: auto; font-size: .94rem; scrollbar-width: thin }
+#chat:focus-visible, #log:focus-visible { outline-offset: -4px }
+article { max-width: 90%; width: fit-content; padding: 12px 16px; border-radius: 12px 12px 12px 2px; background: #eef3f6; overflow-wrap: anywhere }
+article + article { margin-top: 12px }
+.customer { margin-left: auto; background: #dff5fb; border-radius: 12px 12px 2px }
+article b { display: block; font-size: .81rem; color: var(--accent); margin-bottom: 3px }
+.events { background: var(--ink); color: #f6fafb; border-color: var(--ink) }
+.events .heading { border-color: #335063 }
+#state { color: #88e4cf }
+#log { list-style: none; padding-top: 10px; color: #c5dce6 }
+#log li { display: flex; gap: 16px; padding: 11px 0; border-bottom: 1px solid #284350 }
+#log li:last-child { color: #fff; font-weight: 600 }
+#log li span:first-child { color: #74cee2; font: .83rem/1.7 ui-monospace, monospace }
+details { padding: 0 20px }
+summary { cursor: pointer; font-weight: 600; padding: 16px 0 }
+details p { max-width: 72ch; margin-bottom: 16px }
+table { font-variant-numeric: tabular-nums; border-collapse: collapse; width: 100%; max-width: 520px; font-size: .86rem; margin: 12px 0 }
+caption { text-align: left; font-weight: bold }
+th, td { padding: 5px 0; border-bottom: 1px solid #cbdce4; text-align: left; font-weight: 400 }
+td { text-align: right; padding-left: 8px; white-space: nowrap }
+.total > * { font-weight: bold }
+footer { font-size: .8rem; padding: 22px 0 }
+@media (max-width: 840px) {
+  .split { grid-template-columns: 1fr }
+  .transport { order: 3; width: 100% }
+  .transport button { flex: 1 }
+  #log { height: 225px }
+}
+@media (max-width: 550px) {
+  .brand { min-height: 54px; font-size: 1rem }
+  .brand b { gap: 5px }
+  .offline { font-size: .72rem }
+  h1 { margin-top: 22px }
+  .sub { font-size: .93rem }
+  .controls { gap: 10px; margin: 18px 0 }
+  .transport, label { gap: 6px }
+  .source button, button, select { padding: 9px 8px; font-size: .83rem }
+  .primary { min-width: 0 }
+  .heading, #chat { padding: 14px }
+  #pipeline { padding: 0 14px 5px; gap: 3px }
+  article { max-width: 96%; padding: 10px }
+  #chat { height: 300px }
+  .split { margin: 12px 0; gap: 12px }
+}
+/* Keep the itemised quote readable when the conversation follows the newest entry. */
+article:has(table) { width: 100%; max-width: 100% }
+article table { margin: 8px 0 0 }
+article th, article td { padding-block: 2px }
+@media (max-width: 550px) {
+  #chat { height: 380px }
+  #log { height: 260px }
+  article table { font-size: .81rem }
+}
+@media (max-width: 380px) {
+  .controls { gap: 7px }
+  .source button { padding-inline: 6px }
+  label { font-size: .78rem; gap: 3px }
+  select { padding-inline: 3px }
+  .heading h2 { font-size: .94rem }
+}
